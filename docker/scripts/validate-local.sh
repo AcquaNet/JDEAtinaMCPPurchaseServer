@@ -22,7 +22,7 @@ set -a
 set +a
 
 KEYCLOAK_URL="${KC_HOSTNAME:-http://localhost:8180}"
-MCP_URL="http://localhost:${MCP_SERVER_PORT:-8080}"
+MCP_URL="http://localhost:${MCP_SERVER_PORT_IN:-8080}"
 REALM="jde-integration"
 CLIENT_ID="atina-mcp-server"
 ISSUER="${MCP_KEYCLOAK_ISSUER_URI:-${KEYCLOAK_URL}/realms/${REALM}}"

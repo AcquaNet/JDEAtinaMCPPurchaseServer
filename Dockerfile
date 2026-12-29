@@ -28,7 +28,9 @@ COPY --from=build /app/target/*.jar /app/app.jar
 # contenedor. Sin APP_VERSION (dev/local con --build), corre el jar horneado tal
 # cual, sin tocar la red.
 COPY docker/entrypoint.sh /app/entrypoint.sh
-RUN chmod +x /app/entrypoint.sh
+# sed: si el checkout es de Windows (CRLF), el shebang queda "/bin/sh\r" y el
+# contenedor muere con "exec /app/entrypoint.sh: no such file or directory".
+RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod +x /app/entrypoint.sh
 
 # ./data (H2 file DB, identity_mapping) y ./logs (logging.file.name) se montan
 # como volumenes en docker-compose para persistir entre reinicios -- hay que
