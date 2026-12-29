@@ -471,8 +471,8 @@ public class SalesCartService {
      */
     private static String buildExternalReference(SalesCart cart) {
         String reference = "MCP-" + cart.cartId() + "-" + cart.version();
-        if (reference.length() > 30) {
-            reference = reference.substring(0, 30);
+        if (reference.length() > 25) {
+            reference = reference.substring(0, 25);
         }
         return reference;
     }
